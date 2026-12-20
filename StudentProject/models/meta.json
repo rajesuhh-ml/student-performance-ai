@@ -1,0 +1,40 @@
+{
+  "features": [
+    "attendance",
+    "study_hours",
+    "maths",
+    "science",
+    "english",
+    "computer",
+    "social"
+  ],
+  "best_model": "Linear Regression",
+  "results": {
+    "Linear Regression": {
+      "R2": 0.7509,
+      "MAE": 3.501,
+      "RMSE": 4.595
+    },
+    "Random Forest": {
+      "R2": 0.6986,
+      "MAE": 3.918,
+      "RMSE": 5.055
+    }
+  },
+  "feature_importance": {
+    "social": 0.3347,
+    "computer": 0.3246,
+    "science": 0.1092,
+    "study_hours": 0.0711,
+    "english": 0.0621,
+    "maths": 0.0577,
+    "attendance": 0.0406
+  },
+  "subject_average": {
+    "maths": 51.01,
+    "science": 56.06,
+    "english": 60.48,
+    "computer": 62.23,
+    "social": 57.98
+  }
+}
