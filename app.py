@@ -4,31 +4,15 @@ Step 7: RESULT GENERATION (Streamlit web app)
 Run:  streamlit run app.py
 """
 import json
-import os
-import subprocess
-import sys
-
 import joblib
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# Always work from the folder where app.py lives (needed for online hosting)
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
 from recommender import SUBJECTS, recommend
 
 st.set_page_config(page_title="Student Performance AI", page_icon="🎓", layout="wide")
-
-# ---------- First-time setup: build data + models automatically if missing ----------
-if not (os.path.exists("models/best_model.pkl")
-        and os.path.exists("models/kmeans.pkl")
-        and os.path.exists("models/meta.json")
-        and os.path.exists("data/students_clustered.csv")):
-    with st.spinner("First-time setup: building data and models (about 1 minute)..."):
-        for script in ["generate_data.py", "preprocess.py", "train_model.py"]:
-            subprocess.run([sys.executable, script], check=True)
 
 
 # ---------- Load model, data ----------
